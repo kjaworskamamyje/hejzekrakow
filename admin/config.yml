@@ -1,0 +1,206 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: pl
+media_folder: "img"
+public_folder: "img"
+
+collections:
+
+  # ── PRODUKTY ────────────────────────────────────
+  - name: "produkty"
+    label: "🛍 Produkty"
+    files:
+      - name: "lista"
+        label: "Lista wszystkich produktów"
+        file: "products.json"
+        fields:
+          - name: items
+            label: Produkty
+            label_singular: Produkt
+            widget: list
+            allow_add: true
+            summary: "{{fields.name}} — {{fields.price}}"
+            fields:
+              - name: cat
+                label: "Kategoria (ID, nie zmieniaj)"
+                widget: select
+                options:
+                  - {label: "Torby", value: "torby"}
+                  - {label: "Koszulki", value: "koszulki"}
+                  - {label: "Kubki", value: "kubki"}
+                  - {label: "Ołówki", value: "olowki"}
+                  - {label: "Ściereczki", value: "sciereczki"}
+                  - {label: "Notesy", value: "notesy"}
+                  - {label: "Kartki", value: "kartki"}
+                  - {label: "Plakaty", value: "plakaty"}
+              - name: catLabel
+                label: "Nazwa kategorii (wyświetlana)"
+                widget: string
+              - name: name
+                label: "Nazwa produktu"
+                widget: string
+              - name: price
+                label: "Cena (np. 40 zł lub od 29 zł)"
+                widget: string
+              - name: img
+                label: "Zdjęcie produktu"
+                widget: image
+                hint: "Zalecany rozmiar: 600×600 px, format JPG lub PNG"
+              - name: alt
+                label: "Opis zdjęcia (dla wyszukiwarek)"
+                widget: string
+
+  # ── TREŚCI STRONY GŁÓWNEJ ────────────────────────
+  - name: "strona"
+    label: "📝 Treści strony"
+    files:
+      - name: "teksty"
+        label: "Teksty strony głównej"
+        file: "content.json"
+        fields:
+
+          # HERO
+          - name: hero_eyebrow
+            label: "Hero — małe hasło nad tytułem"
+            widget: string
+            hint: "Np. 'Autorskie ilustracje · Kraków'"
+
+          - name: hero_h1a
+            label: "Hero — linia 1 (duży tekst)"
+            widget: string
+
+          - name: hero_h1b
+            label: "Hero — linia 2"
+            widget: string
+
+          - name: hero_h1c
+            label: "Hero — linia 3"
+            widget: string
+
+          - name: hero_sub
+            label: "Hero — podtytuł pod tytułem"
+            widget: string
+
+          - name: hero_cta1
+            label: "Hero — przycisk 1 (czerwony)"
+            widget: string
+
+          - name: hero_cta2
+            label: "Hero — przycisk 2 (obrys)"
+            widget: string
+
+          # PASEK BRANDOWY
+          - name: strip_t1
+            label: "Pasek — kafelek 1 tytuł"
+            widget: string
+
+          - name: strip_d1
+            label: "Pasek — kafelek 1 opis"
+            widget: text
+
+          - name: strip_t2
+            label: "Pasek — kafelek 2 tytuł"
+            widget: string
+
+          - name: strip_d2
+            label: "Pasek — kafelek 2 opis"
+            widget: text
+
+          - name: strip_t3
+            label: "Pasek — kafelek 3 tytuł"
+            widget: string
+
+          - name: strip_d3
+            label: "Pasek — kafelek 3 opis"
+            widget: text
+
+          # OPINIE
+          - name: testi_q1
+            label: "Opinia 1 — treść cytatu"
+            widget: text
+
+          - name: testi_n1
+            label: "Opinia 1 — imię i nazwisko"
+            widget: string
+
+          - name: testi_c1
+            label: "Opinia 1 — firma / stanowisko"
+            widget: string
+
+          - name: testi_q2
+            label: "Opinia 2 — treść cytatu"
+            widget: text
+
+          - name: testi_n2
+            label: "Opinia 2 — imię i nazwisko"
+            widget: string
+
+          - name: testi_c2
+            label: "Opinia 2 — firma / stanowisko"
+            widget: string
+
+          - name: testi_q3
+            label: "Opinia 3 — treść cytatu"
+            widget: text
+
+          - name: testi_n3
+            label: "Opinia 3 — imię i nazwisko"
+            widget: string
+
+          - name: testi_c3
+            label: "Opinia 3 — firma / stanowisko"
+            widget: string
+
+          # KONTAKT
+          - name: contact_heading
+            label: "Kontakt — nagłówek sekcji"
+            widget: string
+
+          - name: contact_intro
+            label: "Kontakt — tekst pod nagłówkiem"
+            widget: text
+
+          # B2B
+          - name: b2b_heading
+            label: "B2B — główny nagłówek"
+            widget: string
+            hint: "Możesz użyć \\n żeby przełamać linię"
+
+          - name: b2b_sub
+            label: "B2B — podtytuł"
+            widget: text
+
+          # OPISY PRODUKTÓW W OKIENKU
+          - name: prod_desc_torby
+            label: "Opis produktu: Torby (okienko po kliknięciu)"
+            widget: text
+
+          - name: prod_desc_koszulki
+            label: "Opis produktu: Koszulki"
+            widget: text
+
+          - name: prod_desc_kubki
+            label: "Opis produktu: Kubki"
+            widget: text
+
+          - name: prod_desc_olowki
+            label: "Opis produktu: Ołówki"
+            widget: text
+
+          - name: prod_desc_sciereczki
+            label: "Opis produktu: Ściereczki"
+            widget: text
+
+          - name: prod_desc_notesy
+            label: "Opis produktu: Notesy"
+            widget: text
+
+          - name: prod_desc_kartki
+            label: "Opis produktu: Kartki"
+            widget: text
+
+          - name: prod_desc_plakaty
+            label: "Opis produktu: Plakaty"
+            widget: text
